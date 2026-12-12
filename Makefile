@@ -1,5 +1,5 @@
 PORTNAME=	ppsspp
-PORTVERSION=	1.20.4.5649.gad7d299
+PORTVERSION=	2.0.111.g4106f78
 CATEGORIES=	emulators
 
 MAINTAINER=	kreinholz@gmail.com
@@ -29,12 +29,12 @@ LIB_DEPENDS=	libchdr.so:devel/libchdr \
 		
 RUN_DEPENDS=	xdg-open:devel/xdg-utils
 
-USES=		cmake compiler:c++11-lib gl localbase:ldflags pkgconfig \
-		desktop-file-utils
+USES=		cmake compiler:c++11-lib gl localbase:ldflags pkgconfig
+
 USE_GITHUB=	yes
 GH_ACCOUNT=	hrydgard
 GH_PROJECT=	ppsspp
-GH_TAGNAME=	ad7d299
+GH_TAGNAME=	4106f78
 GH_TUPLE?=	libretro:libretro-common:4ed412f88fedd38750c898f75178b4f7d15274fb:libretrocommon/libretro/libretro-common \
 		Kingcom:armips:v0.11.0-219-g62adab4:armips/ext/armips \
 		hrydgard:glslang:2.3-3991-g50e0708e:glslang/ext/glslang \
@@ -44,22 +44,22 @@ GH_TUPLE?=	libretro:libretro-common:4ed412f88fedd38750c898f75178b4f7d15274fb:lib
 		RetroAchievements:rcheevos:v12.4.0-45-geea6461:rcheevos/ext/rcheevos \
 		hrydgard:ppsspp-lua:7648485f14e8e5ee45e8e39b1eb4d3206dbd405a:ppsspplua/ext/lua \
 		hrydgard:nanosvg:478dbb8f7ed11c3d9b20b3986a8ee2283f483ef7:nanosvg/ext/nanosvg \
-		Kethen:aemu_postoffice:5605688fa5b5c8d44934b726a01e0a4cb938bb50:aemu_postoffice/ext/aemu_postoffice \
+		Kethen:aemu_postoffice:ed2dc78a0f9eaee54f26f79b19b6802530f188fb:aemu_postoffice/ext/aemu_postoffice \
 		Kingcom:filesystem:v1.1.2-171-g3f1c185:filesystem/ext/armips/ext/filesystem
 EXCLUDE=	libzip zlib
 USE_GL=		glew opengl
 CMAKE_ON=	${FREETYPE LIBCHDR LIBZIP MINIUPNPC RAPIDJSON SNAPPY \
-		ZSTD:L:S/^/USE_SYSTEM_/} BUILD_BUNDLED_FFMPEG \
-		USE_VULKAN_DISPLAY_KHR
-CMAKE_OFF=	USE_DISCORD
+		ZSTD:L:S/^/USE_SYSTEM_/} USE_VULKAN_DISPLAY_KHR
+CMAKE_OFF=	USE_DISCORD USE_SYSTEM_FFMPEG
 LDFLAGS+=	-Wl,--as-needed # ICE/SM/X11/Xext
 CONFLICTS_INSTALL=	${PORTNAME}-*
 EXTRACT_AFTER_ARGS=	${EXCLUDE:S,^,--exclude ,}
 
 OPTIONS_DEFINE=		VULKAN
 OPTIONS_DEFAULT=	VULKAN
+
 .if !defined(PPSSPP_SLAVE)
-USES+=			shared-mime-info sdl
+USES+=			desktop-file-utils shared-mime-info sdl
 USE_SDL=		sdl3 ttf3
 ELF_FEATURES=		wxneeded:bin/${PORTNAME}
 PORTDATA=		assets
