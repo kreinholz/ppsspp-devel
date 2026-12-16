@@ -1,5 +1,5 @@
 PORTNAME=	ppsspp
-PORTVERSION=	2.0.111.g4106f78
+PORTVERSION=	2.0.343.gcc3cfdc
 CATEGORIES=	emulators
 
 MAINTAINER=	kreinholz@gmail.com
@@ -34,7 +34,7 @@ USES=		cmake compiler:c++11-lib gl localbase:ldflags pkgconfig
 USE_GITHUB=	yes
 GH_ACCOUNT=	hrydgard
 GH_PROJECT=	ppsspp
-GH_TAGNAME=	4106f78
+GH_TAGNAME=	cc3cfdc
 GH_TUPLE?=	libretro:libretro-common:4ed412f88fedd38750c898f75178b4f7d15274fb:libretrocommon/libretro/libretro-common \
 		Kingcom:armips:v0.11.0-219-g62adab4:armips/ext/armips \
 		hrydgard:glslang:2.3-3991-g50e0708e:glslang/ext/glslang \
@@ -44,7 +44,7 @@ GH_TUPLE?=	libretro:libretro-common:4ed412f88fedd38750c898f75178b4f7d15274fb:lib
 		RetroAchievements:rcheevos:v12.4.0-45-geea6461:rcheevos/ext/rcheevos \
 		hrydgard:ppsspp-lua:7648485f14e8e5ee45e8e39b1eb4d3206dbd405a:ppsspplua/ext/lua \
 		hrydgard:nanosvg:478dbb8f7ed11c3d9b20b3986a8ee2283f483ef7:nanosvg/ext/nanosvg \
-		Kethen:aemu_postoffice:ed2dc78a0f9eaee54f26f79b19b6802530f188fb:aemu_postoffice/ext/aemu_postoffice \
+		Kethen:aemu_postoffice:f9ac614f2962b7096beaf6d86bd00c727ce895a0:aemu_postoffice/ext/aemu_postoffice \
 		Kingcom:filesystem:v1.1.2-171-g3f1c185:filesystem/ext/armips/ext/filesystem
 EXCLUDE=	libzip zlib
 USE_GL=		glew opengl
